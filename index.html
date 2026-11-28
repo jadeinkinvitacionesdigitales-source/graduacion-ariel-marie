@@ -32,7 +32,7 @@
 /* Opciones de fuentes: agrega ?fuente=b (o #fuente-b) al enlace para ver otra combinación */
 (function(){var m=(location.search+location.hash).match(/fuente[=-]([abcd])/i);document.documentElement.setAttribute('data-fuente',m?m[1].toLowerCase():'a');var v=(location.search+location.hash).match(/verso[=-]([abcd])/i);document.documentElement.setAttribute('data-verso',v?v[1].toLowerCase():'a')})();
 </script>
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <style>
 /* Layout: una columna tipo tarjeta; azul marino de base con fondos de destellos dorados, el vino solo en detalles (fecha, versículo) y marcos dorados dobles */
 :root{
@@ -88,6 +88,7 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:var(--display-peso)}
 .cuadro::before{top:-8px;left:-8px;border-right:0;border-bottom:0}
 .cuadro::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
 .portada .iconos{margin-bottom:22px}
+.iconos-fecha{margin-top:26px}
 .doble{font-family:var(--f-display);font-weight:500;font-size:clamp(1.15rem,4.2vw,1.5rem);letter-spacing:.04em;line-height:1.35;margin:14px auto 0;max-width:24ch}
 .doble em{font-style:normal;color:var(--oro-vivo)}
 .nombre{font-family:var(--f-script);font-weight:400;font-size:clamp(4.2rem,18vw,7.8rem);line-height:1.05;margin:4px 0 0;padding:0 .12em}
@@ -96,9 +97,9 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:var(--display-peso)}
 
 /* ---------- Fecha ---------- */
 .fecha{text-align:center;padding-block:16px 56px}
-.medalla{display:inline-grid;justify-items:center;gap:2px;padding:34px clamp(30px,9vw,60px) 26px;border-radius:200px 200px 22px 22px;background:radial-gradient(circle at 50% 30%,var(--vino-2),var(--vino) 70%);border:2px solid var(--oro);outline:1px solid rgba(230,199,126,.5);outline-offset:6px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.medalla{display:inline-grid;justify-items:center;gap:2px;padding:34px clamp(30px,9vw,60px) 26px;border-radius:200px 200px 22px 22px;background:radial-gradient(circle at 50% 30%,#5d2433,#3e1522 72%);border:2px solid var(--oro);outline:1px solid rgba(230,199,126,.5);outline-offset:6px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .medalla .dia-sem{font-family:var(--f-display);font-size:1rem;letter-spacing:.42em;text-transform:uppercase;color:var(--oro-claro);padding-left:.42em}
-.medalla .dia{font-family:var(--f-display);font-weight:700;font-size:clamp(6.5rem,28vw,9rem);line-height:.95;color:var(--oro-vivo);text-shadow:0 2px 0 #7a5a22,0 10px 26px rgba(0,0,0,.45);font-variant-numeric:lining-nums}
+.medalla .dia{font-family:var(--f-display);font-weight:700;font-size:clamp(4.6rem,20vw,6.2rem);line-height:1;color:var(--oro-vivo);text-shadow:0 2px 0 #7a5a22,0 10px 26px rgba(0,0,0,.45);font-variant-numeric:lining-nums}
 .medalla .mes{font-family:var(--f-display);font-size:clamp(1.4rem,6vw,1.9rem);letter-spacing:.2em;text-transform:uppercase;padding-left:.2em}
 .medalla .anio{font-size:.9rem;letter-spacing:.5em;color:var(--oro-claro);padding-left:.5em}
 .medalla .hora{margin-top:12px;padding-top:10px;border-top:1px solid rgba(230,199,126,.6);font-family:var(--f-display);font-size:1.5rem;letter-spacing:.06em}
@@ -130,7 +131,7 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:var(--display-peso)}
 .fotos.tres .marco{aspect-ratio:3/4}
 .fotos.tres .grande{grid-column:span 2;aspect-ratio:4/3}
 .p-colegio img{object-position:50% 25%}.p-baston img{object-position:50% 30%}.p-ciudad img{object-position:50% 45%}
-.p-banda img{object-position:55% 30%}.p-danza img{object-position:50% 35%}.p-flamenco img{object-position:50% 25%}.p-academia img{object-position:50% 25%}
+.p-banda img{object-position:55% 30%}.p-danza img{object-position:50% 35%}.p-flamenco img{object-position:50% 25%}.p-academia img{object-position:50% 22%}.p-salto img{object-position:50% 40%}
 .logro.principal{padding:36px 18px;border:1px solid rgba(230,199,126,.6);border-radius:18px;background:linear-gradient(180deg,rgba(27,50,96,.55),rgba(11,23,48,.2))}
 
 /* ---------- Versículo (toque vino) ---------- */
@@ -155,7 +156,7 @@ h1,h2,h3{text-wrap:balance;margin:0;font-weight:var(--display-peso)}
 /* Formularios */
 .tarjeta{margin:56px auto 0;max-width:480px;padding:34px clamp(18px,5vw,32px) 30px;border:1px solid var(--oro);outline:1px solid rgba(230,199,126,.35);outline-offset:5px;border-radius:200px 200px 18px 18px;background:rgba(11,23,48,.78);text-align:left}
 .tarjeta>.eyebrow,.tarjeta h2,.tarjeta>.sub{text-align:center}
-.tarjeta>.eyebrow{margin-top:26px}
+.tarjeta>.eyebrow{margin-top:34px;font-size:.68rem;letter-spacing:.2em;padding:0 clamp(18px,8vw,46px)}
 .tarjeta h2{font-family:var(--f-display);font-size:clamp(1.6rem,6vw,2.1rem);margin:6px 0 6px}
 .tarjeta>.sub{margin:0 0 22px;color:var(--texto-suave);font-size:.92rem}
 .tarjeta form{display:grid;gap:18px}
@@ -172,7 +173,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .pase-izq .eyebrow{font-size:.7rem}
 .pase-nombre{margin:6px 0 2px;font-family:var(--f-script);font-size:clamp(2rem,8vw,2.6rem);line-height:1.15;color:var(--oro-vivo);overflow-wrap:anywhere}
 .pase-texto{margin:0;color:var(--texto-suave);font-size:.92rem}
-.pase-der{display:grid;place-items:center;align-content:center;padding:16px 22px;background:radial-gradient(circle at 50% 35%,var(--vino-2),var(--vino) 75%)}
+.pase-der{display:grid;place-items:center;align-content:center;padding:16px 22px;background:radial-gradient(circle at 50% 35%,#5d2433,#3e1522 75%)}
 .pase-der b{font-family:var(--f-display);font-weight:700;font-size:3rem;line-height:1;color:var(--oro-vivo)}
 .pase-der span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--oro-claro);margin-top:4px}
 .campo input[type=text],.campo input[type=number],.campo select,.campo textarea{width:100%;font:inherit;color:var(--marfil);background:rgba(18,36,74,.85);border:1px solid rgba(201,164,92,.55);border-radius:10px;padding:12px 14px}
@@ -363,6 +364,9 @@ button.btn:disabled{opacity:.6;cursor:wait}
       <span class="anio">2026</span>
       <span class="hora">8:00 p.m.</span>
     </div>
+    <div class="iconos iconos-fecha" aria-hidden="true">
+      <i class="icono i-birrete"></i><i class="icono i-gorro"></i><i class="icono i-baston"></i><i class="icono i-zapatillas"></i><i class="icono i-abanico"></i>
+    </div>
     <div class="cuenta" aria-label="Cuenta regresiva para la recepción">
       <div><b id="c-d">--</b><span>Días</span></div>
       <div><b id="c-h">--</b><span>Horas</span></div>
@@ -412,8 +416,9 @@ button.btn:disabled{opacity:.6;cursor:wait}
         </div>
         <div class="fotos tres">
           <div class="marco grande p-danza"><img src="img/danza.webp" alt="Ariel Marie bailando en el escenario con traje típico" loading="lazy"></div>
-          <div class="marco p-flamenco"><img src="img/flamenco.webp" alt="Ariel Marie bailando flamenco con abanico" loading="lazy"></div>
-          <div class="marco p-academia"><img src="img/academia.webp" alt="Ariel Marie con birrete rosado y su diploma de la academia" loading="lazy"></div>
+          <div class="marco p-flamenco"><img src="img/flamenco2.webp" alt="Ariel Marie bailando flamenco con abanico" loading="lazy"></div>
+          <div class="marco p-salto"><img src="img/salto.webp" alt="Ariel Marie saltando en el escenario con su traje de flamenco" loading="lazy"></div>
+          <div class="marco grande p-academia"><img src="img/academia.webp" alt="Ariel Marie con birrete rosado y su diploma de la academia" loading="lazy"></div>
         </div>
       </article>
 
@@ -710,15 +715,24 @@ button.btn:disabled{opacity:.6;cursor:wait}
   var m=document.getElementById('msj'),mb=document.getElementById('msj-enviar'),me=document.getElementById('msj-error');
   function msj(){
     var n=m.nombre.value.trim(),t=m.texto.value.trim();
-    mb.href=wa(WA_ARIEL,'Querida Ariel:\n'+t+(n?'\n\n– '+n:''));
+    if(!SCRIPT) mb.href=wa(WA_ARIEL,'Querida Ariel:\n'+t+(n?'\n\n– '+n:''));
     if(t) me.hidden=true;
   }
   m.addEventListener('input',msj);m.addEventListener('submit',function(ev){ev.preventDefault()});
   mb.addEventListener('click',function(ev){
     msj();
     if(!m.texto.value.trim()){ev.preventDefault();me.hidden=false;m.texto.focus();return;}
+    if(SCRIPT){
+      ev.preventDefault();
+      mb.style.pointerEvents='none';mb.textContent='Enviando…';
+      enviarHoja({action:'mensaje',mensaje:m.texto.value.trim(),nombre:m.nombre.value.trim()||invitado||''})
+        .then(function(){gracias(m,mb,'¡Gracias! Tu mensaje quedó guardado para Ariel',false);mb.hidden=true})
+        .catch(function(){me.textContent='No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';me.hidden=false;mb.style.pointerEvents='';mb.textContent='Enviar a Ariel'});
+      return;
+    }
     gracias(m,mb,'¡Mensaje listo!');
   });
+  if(SCRIPT){var ms=m.parentNode.querySelector('.sub');if(ms)ms.textContent='Tus palabras quedan guardadas en su libro de mensajes.';mb.removeAttribute('target');mb.href='#';}
   msj();
 })();
 </script>

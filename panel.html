@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <style>
 :root{--navy:#12244a;--noche:#0b1730;--oro:#c9a45c;--oro-c:#8a6a2c;--rojo:#7a1530;--crema:#fbf6ec;--tinta:#13213f;--verde:#2f6b3f}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,7 +35,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
 .btn.wa{background:#25d366;color:#fff}
 .btn.sec{background:#fff;border:1px solid var(--oro)}
 .btn.mini{padding:7px 12px;font-size:12px}
-.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;text-align:center}
 .resumen div{background:#fff;border-radius:12px;padding:10px 4px;border:1px solid rgba(176,138,62,.35)}
 .resumen b{display:block;font-family:"Playfair Display";font-size:26px;color:var(--navy);line-height:1.1}
 .resumen .si b{color:var(--verde)}.resumen .no b{color:var(--rojo)}
@@ -47,6 +47,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
 .item{background:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid var(--verde);display:flex;justify-content:space-between;gap:10px}
 .item.no{border-left-color:var(--rojo)}
 .item.cancion{border-left-color:var(--oro)}
+.item.mensaje{border-left-color:var(--rojo)}.item.mensaje .nom{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;white-space:pre-wrap}
 .item .der{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:6px}
 .borrar{border:1px solid rgba(122,21,48,.45);background:#fff;color:#7a1530;border-radius:8px;padding:3px 9px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
 .borrar:disabled{opacity:.5}
@@ -114,6 +115,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
         <div class="si"><b id="rSi">0</b><small>respuestas<br>sí</small></div>
         <div class="no"><b id="rNo">0</b><small>no asistirán</small></div>
         <div><b id="rCanc">0</b><small>canciones</small></div>
+        <div><b id="rMsj">0</b><small>mensajes</small></div>
       </div>
       <p class="estado" id="estado"></p>
     </div>
@@ -135,6 +137,12 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
   <section class="card" id="cardCanc" hidden>
     <h2>Canciones sugeridas <button class="btn mini sec" id="copiarCanc">Copiar lista</button></h2>
     <div class="lista" id="listaCanc"></div>
+  </section>
+
+  <!-- MENSAJES PARA ARIEL -->
+  <section class="card" id="cardMsj" hidden>
+    <h2>Mensajes para Ariel <button class="btn mini sec" id="copiarMsj">Copiar todos</button></h2>
+    <div class="lista" id="listaMsj"></div>
   </section>
 </div>
 <div class="toast" id="toast"></div>
@@ -205,14 +213,14 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
   });
 
   // ---------- respuestas ----------
-  var datos={rsvps:[],canciones:[]}, filtro="si";
+  var datos={rsvps:[],canciones:[],mensajes:[]}, filtro="si";
   const fecha = iso => { const d=new Date(iso); return isNaN(d)?"":d.toLocaleDateString("es",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"}); };
 
-  function sinConexion(html){ q("#sinConexion").innerHTML=html; q("#sinConexion").hidden=false; q("#conDatos").hidden=true; q("#cardRsvp").hidden=true; q("#cardCanc").hidden=true; }
+  function sinConexion(html){ q("#sinConexion").innerHTML=html; q("#sinConexion").hidden=false; q("#conDatos").hidden=true; q("#cardRsvp").hidden=true; q("#cardCanc").hidden=true; q("#cardMsj").hidden=true; }
 
   async function cargar(){
     if(!SCRIPT){
-      sinConexion('<b>Las respuestas aún no están conectadas.</b> Mientras tanto, las confirmaciones y canciones llegan por WhatsApp.<ol>'+
+      sinConexion('<b>Las respuestas aún no están conectadas.</b> Mientras tanto, las confirmaciones y canciones llegan por WhatsApp a Sarina, y los mensajes para Ariel a su WhatsApp.<ol>'+
         '<li>Crea una hoja en <b>sheets.google.com</b> → Extensiones → Apps Script.</li>'+
         '<li>Pega el archivo <b>Code.gs</b> y cambia <b>CLAVE_PANEL</b> por una clave tuya.</li>'+
         '<li>Implementar → Nueva implementación → Aplicación web · Ejecutar como: Yo · Acceso: Cualquier persona.</li>'+
@@ -226,7 +234,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
       const u=new URL(SCRIPT); u.searchParams.set("action","list"); u.searchParams.set("key",clave); u.searchParams.set("t",Date.now());
       const j=await (await fetch(u.href)).json();
       if(!j.ok){ if(j.error==="clave"){ localStorage.removeItem("panelClaveAriel"); return sinConexion("La clave no es correcta. Toca «Actualizar» para escribirla de nuevo."); } throw new Error(j.error); }
-      datos={rsvps:j.rsvps||[],canciones:j.canciones||[]};
+      datos={rsvps:j.rsvps||[],canciones:j.canciones||[],mensajes:j.mensajes||[]};
       pintar(); q("#estado").textContent="Actualizado "+new Date().toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"});
     }catch(e){ sinConexion("No se pudieron cargar las respuestas. Revisa tu conexión y toca «Actualizar»."); }
   }
@@ -235,7 +243,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
     const R=datos.rsvps, si=R.filter(r=>r.asiste==="si"), no=R.filter(r=>r.asiste!=="si");
     q("#rPersonas").textContent=si.reduce((a,r)=>a+(Number(r.personas)||0),0);
     q("#rSi").textContent=si.length; q("#rNo").textContent=no.length; q("#rCanc").textContent=datos.canciones.length;
-    q("#cardRsvp").hidden=false; q("#cardCanc").hidden=false; pintarEnv();
+    q("#cardRsvp").hidden=false; q("#cardCanc").hidden=false; q("#cardMsj").hidden=false; q("#rMsj").textContent=datos.mensajes.length; pintarEnv();
     const b=q("#buscar").value.trim().toLowerCase();
     const lista=(filtro==="si"?si:filtro==="no"?no:R).filter(r=>!b||String(r.nombre).toLowerCase().includes(b))
       .sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
@@ -246,12 +254,14 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
     }).join("") : '<p class="vacio">Todavía no hay respuestas aquí.</p>';
     const Cn=[...datos.canciones].sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
     q("#listaCanc").innerHTML = Cn.length ? Cn.map(c=>'<div class="item cancion"><div><div class="nom">'+esc(c.cancion)+'</div><div class="det">'+(c.artista?esc(c.artista)+' · ':'')+(c.nombre?'sugerida por '+esc(c.nombre):'')+'</div></div><div class="der">'+btnBorrar("cancion",c.fecha,c.cancion)+'</div></div>').join("") : '<p class="vacio">Todavía no hay canciones sugeridas.</p>';
+    const M=[...datos.mensajes].sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
+    q("#listaMsj").innerHTML = M.length ? M.map(m=>'<div class="item mensaje"><div><div class="nom">“'+esc(m.mensaje)+'”</div><div class="det">'+(m.nombre?'– '+esc(m.nombre)+' · ':'')+fecha(m.fecha)+'</div></div><div class="der">'+btnBorrar("mensaje",m.fecha,m.mensaje)+'</div></div>').join("") : '<p class="vacio">Todavía no hay mensajes para Ariel.</p>';
   }
   function btnBorrar(tipo,f,texto){ return '<button class="borrar" data-tipo="'+tipo+'" data-fecha="'+esc(f)+'" data-texto="'+esc(texto)+'">🗑 Borrar</button>'; }
   document.addEventListener("click",async e=>{
     const b=e.target.closest(".borrar"); if(!b||b.closest("#listaEnv")) return;
     const d=b.dataset;
-    if(!confirm((d.tipo==="cancion"?"¿Borrar la canción «":"¿Borrar la respuesta de «")+d.texto+"»?\nSe borra también de la hoja de Google y no se puede deshacer.")) return;
+    if(!confirm((d.tipo==="cancion"?"¿Borrar la canción «":d.tipo==="mensaje"?"¿Borrar el mensaje «":"¿Borrar la respuesta de «")+(d.texto.length>60?d.texto.slice(0,60)+"…":d.texto)+"»?\nSe borra también de la hoja de Google y no se puede deshacer.")) return;
     b.disabled=true; b.textContent="Borrando…";
     try{
       const r=await fetch(SCRIPT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -264,6 +274,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:52px;col
   document.querySelectorAll(".pestanas button").forEach(b=>b.onclick=()=>{ filtro=b.dataset.f; document.querySelectorAll(".pestanas button").forEach(x=>x.classList.toggle("on",x===b)); pintar(); });
   q("#buscar").oninput=pintar;
   q("#actualizar").onclick=cargar;
+  q("#copiarMsj").onclick=()=>copiar(datos.mensajes.map(m=>"“"+m.mensaje+"”"+(m.nombre?"\n– "+m.nombre:"")).join("\n\n"));
   q("#copiarCanc").onclick=()=>copiar(datos.canciones.map((c,i)=>(i+1)+". "+c.cancion+(c.artista?" – "+c.artista:"")).join("\n"));
   pintarEnv();
   cargar();
