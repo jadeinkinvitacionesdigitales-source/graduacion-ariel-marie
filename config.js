@@ -7,5 +7,5 @@ window.INVITACION = {
   hora: "8:00 p.m.",
   lugar: "Princess Hotel, Marbella",
   waConfirmar: "50765619110", // Sarina: confirmaciones y canciones si no hay hoja conectada
-  scriptUrl: ""
+  scriptUrl: "https://script.google.com/macros/s/AKfycbwoT6pVHH2FYgrr9PAXvKHw_BgfN1gC0OUZ_2KaTcQ_ArRgySZLArp84GmGFCwqTXe6/exec"
 };
